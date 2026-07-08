@@ -468,14 +468,14 @@ void CGame::Draw(void)
 		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,120,-1,"enter your name:");
 		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,SCREEN_W/2,SCREEN_H/2-20,-1,"%s",input.c_str());
 
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://chillart.cjb.net");
+		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 
 	}
 	if(m_state==GS_HELP)
 	{
 		draw_sprite(GFXBUF,GetBitmap(BMP_HELP),0,0);
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://chillart.cjb.net");
+		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 	}
 	if(m_state==GS_HISCORE)
@@ -484,7 +484,7 @@ void CGame::Draw(void)
 		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,50,-1,"Name");
 		textprintf_right(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W-50,50,-1,"Stage");
 
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://chillart.cjb.net");
+		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 
 		for(int i=0; i<HS_MAX_ENTRYS;i++)
@@ -515,7 +515,7 @@ void CGame::Draw(void)
 		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H/2 -140,makecol(180,200,235),"Use M and P to mute/play Music");
 		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,10,-1,"ZOMBIE SLAUGHTER");
 		
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://chillart.cjb.net");
+		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 		for(int i=0; i<MN_ITEMS;i++)
 		{
 			if(i==m_menindex)
