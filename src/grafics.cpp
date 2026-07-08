@@ -66,7 +66,15 @@ int CGrafics::Init(int w, int h, int c, bool window)
 		return 1;
 	}
 	Fps_Init();
-	m_buffer= create_bitmap(w,h);
+
+	// Closest integer pixel-multiple of the base design resolution.
+	double s = MIN(w / (double)BASE_W, h / (double)BASE_H);
+	m_scale = MAX(1, (int)(s + 0.5));
+	// Render buffer = display / scale, rounded up so an integer upscale
+	// overfills the screen (view extends slightly; no letterbox bars).
+	int bw = (w + m_scale - 1) / m_scale;
+	int bh = (h + m_scale - 1) / m_scale;
+	m_buffer= create_bitmap(bw, bh);
 	if(!m_buffer)
 		return 1;
 	return 0;
@@ -84,9 +92,12 @@ void CGrafics::StartFrame(void)
 void CGrafics::EndFrame(void)
 {	
 	if(m_debug)
-		textprintf(m_buffer,font,0,0,makecol(128,128,128),"w: %d, h: %d, fps: %d, ticks: %d", SCREEN_W,SCREEN_H,fps,m_ticks);
-	
+		textprintf(m_buffer,font,0,0,makecol(128,128,128),"buf: %dx%d x%d, scr: %dx%d, fps: %d, ticks: %d", m_buffer->w,m_buffer->h,m_scale,SCREEN_W,SCREEN_H,fps,m_ticks);
+
 	release_bitmap(m_buffer);
-	blit(m_buffer, screen,0,0,0,0,SCREEN_W, SCREEN_H);
+	// Integer upscale, centred; overfills so the whole screen is covered.
+	int dw = m_buffer->w * m_scale, dh = m_buffer->h * m_scale;
+	stretch_blit(m_buffer, screen, 0,0, m_buffer->w, m_buffer->h,
+	             (SCREEN_W-dw)/2, (SCREEN_H-dh)/2, dw, dh);
 	frame_counter++;
 }

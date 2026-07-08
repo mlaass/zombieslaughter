@@ -43,7 +43,15 @@ int main(int argc, const  char *argv[])
 	if(check(argc,argv,"-color"))
 		color=atoi(argv[c+1]);
 
-	GFX->Init(640,480,color,windowed);
+	int w=BASE_W, h=BASE_H;
+	if(check(argc,argv,"-res") && c+2 < argc)     // -res W H : any window size
+	{
+		w=atoi(argv[c+1]);
+		h=atoi(argv[c+2]);
+		if(w<BASE_W) w=BASE_W;
+		if(h<BASE_H) h=BASE_H;
+	}
+	GFX->Init(w,h,color,windowed);
 
 	int fps=60;                                   // sim rate; movement speed scales with it
 	if(check(argc,argv,"-fps"))

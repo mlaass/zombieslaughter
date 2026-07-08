@@ -8,9 +8,9 @@ CGame::CGame(void)
 : m_exit(false),
 m_data(NULL)
 , m_btop(-200),
-m_bbottom(SCREEN_H),
+m_bbottom(GAME_H),
 m_bleft(0),
-m_bright(SCREEN_W),
+m_bright(GAME_W),
 m_offset(0,0)
 , m_am_flame(MAX_FLAME)
 , m_state(0)
@@ -69,8 +69,8 @@ int CGame::Init(void)
 			install_sound(DIGI_NONE, MIDI_NONE, NULL);
 	
 	m_data=load_datafile("data.dat");
-	m_bright=SCREEN_W*3;
-	m_land.Init(m_bright,SCREEN_H);
+	m_bright=GAME_W*3;
+	m_land.Init(m_bright,GAME_H);
 	m_land.Create();
 	m_entitys.push_back(new CEntity(vec2(0.5*m_bright,0),vec2(0.5*m_bright,0),ET_HERO));
 	set_pallete((RGB*)m_data[AAAPAL].dat);
@@ -439,7 +439,7 @@ void CGame::Update(int ticks)
 		}
 	}
 	m_offset.x=MIN(0,m_offset.x);
-	m_offset.x=MAX(m_offset.x,-(m_bright-SCREEN_W));
+	m_offset.x=MAX(m_offset.x,-(m_bright-GAME_W));
 	m_parts.remove(NULL);
 	m_entitys.remove(NULL);
 	poll_keyboard();
@@ -464,27 +464,27 @@ void CGame::Draw(void)
 	}
 	if(m_state==GS_GAME_OVER)
 	{
-		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,50,-1,"GAME OVER!");
-		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,120,-1,"enter your name:");
-		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,SCREEN_W/2,SCREEN_H/2-20,-1,"%s",input.c_str());
+		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,50,-1,"GAME OVER!");
+		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,120,-1,"enter your name:");
+		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,GAME_W/2,GAME_H/2-20,-1,"%s",input.c_str());
 
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 
 	}
 	if(m_state==GS_HELP)
 	{
 		draw_sprite(GFXBUF,GetBitmap(BMP_HELP),0,0);
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 	}
 	if(m_state==GS_HISCORE)
 	{
 		textprintf(GFXBUF,(FONT*)m_data[FNT_BIG].dat,50,50,-1,"Points");
-		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,50,-1,"Name");
-		textprintf_right(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W-50,50,-1,"Stage");
+		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,50,-1,"Name");
+		textprintf_right(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W-50,50,-1,"Stage");
 
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 
 
 		for(int i=0; i<HS_MAX_ENTRYS;i++)
@@ -493,8 +493,8 @@ void CGame::Draw(void)
 			char *n=m_hiscore.m_entrys[i].m_name;
 			int st=m_hiscore.m_entrys[i].m_stage;
 			textprintf(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,100,150+ i*30,-1,"%.5d",p);
-			textprintf_centre(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,SCREEN_W/2,150+ i*30,-1,"%s",n);
-			textprintf_right(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,SCREEN_W-100,150+ i*30,-1,"%.2d",st);
+			textprintf_centre(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,GAME_W/2,150+ i*30,-1,"%s",n);
+			textprintf_right(GFXBUF,(FONT*)m_data[FNT_SMALL].dat,GAME_W-100,150+ i*30,-1,"%.2d",st);
 
 		}
 
@@ -504,24 +504,24 @@ void CGame::Draw(void)
 		draw_sprite(GFXBUF, this->GetBitmap(BMP_CROSSHAIR),mouse_x-7,mouse_y-7);
 		DrawHud();
 		if(m_wavetime>20000-2000)
-			textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,60,-1,"STAGE %d",m_wave+1);
+			textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,60,-1,"STAGE %d",m_wave+1);
 
 	}
 	else if(m_state==GS_MENU)
 	{
 		text_mode(-1);
 		//draw_sprite(GFXBUF,GetBitmap(BMP_TITLE),0,0);
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H/2 -160,makecol(190,210,245),"Arrow Buttons for Preview Scrolling");
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H/2 -140,makecol(180,200,235),"Use M and P to mute/play Music");
-		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,10,-1,"ZOMBIE SLAUGHTER");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H/2 -160,makecol(190,210,245),"Arrow Buttons for Preview Scrolling");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H/2 -140,makecol(180,200,235),"Use M and P to mute/play Music");
+		textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,10,-1,"ZOMBIE SLAUGHTER");
 		
-		textprintf_centre(GFXBUF,font,SCREEN_W/2,SCREEN_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
+		textprintf_centre(GFXBUF,font,GAME_W/2,GAME_H -16,makecol(255,255,255),"All Sound,Code,Grafics (c) Moritz Laass 2004 visit http://jomoho.com");
 		for(int i=0; i<MN_ITEMS;i++)
 		{
 			if(i==m_menindex)
-				textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,150+ 50*i,-1,"-%s-",m_menitems[i]);
+				textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,150+ 50*i,-1,"-%s-",m_menitems[i]);
 			else
-				textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,SCREEN_W/2,150+ 50*i,-1,"%s",m_menitems[i]);
+				textprintf_centre(GFXBUF,(FONT*)m_data[FNT_BIG].dat,GAME_W/2,150+ 50*i,-1,"%s",m_menitems[i]);
 		}
 
 
@@ -589,8 +589,8 @@ void CGame::DrawHud(void)
 		b=0;
 	
 	rectfill(GFXBUF,4+a,41,4+a+b, 45, makecol(100,180,250));
-	rectfill(GFXBUF,SCREEN_W-5,5,SCREEN_W-15-100, 45, makecol(200,50,50));
-	rectfill(GFXBUF,SCREEN_W-10,10,SCREEN_W-10-m_entitys.front()->m_health, 40, makecol(255,100,100));
+	rectfill(GFXBUF,GAME_W-5,5,GAME_W-15-100, 45, makecol(200,50,50));
+	rectfill(GFXBUF,GAME_W-10,10,GAME_W-10-m_entitys.front()->m_health, 40, makecol(255,100,100));
 
 	rectfill(GFXBUF,345,5,450, 45, makecol(45,125,200));
 	rectfill(GFXBUF,350,10,350+(95*(float)m_wavetime/20000.0f), 40, makecol(95,175,250));

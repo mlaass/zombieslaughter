@@ -36,6 +36,7 @@ cd build && ./zombieslaughter            # fullscreen
 ./zombieslaughter -windowed              # windowed
 ./zombieslaughter -windowed -debug       # + fps/coords overlay
 ./zombieslaughter -windowed -fps 30      # slower sim (default 60)
+./zombieslaughter -windowed -res 1280 960  # any window size
 ```
 
 Controls: Left/Right or A/D steer, Up/W/Space jump (double-jump!), Mouse/LCtrl
@@ -43,6 +44,12 @@ shoot, 1/2 switch weapon, M/P mute/play music, Esc back to menu.
 
 `-fps N` sets the fixed simulation rate — movement speed scales with it (see
 "Game speed" below). Sound plays through PulseAudio/PipeWire automatically.
+
+`-res W H` picks any window size (default 640×480). The game renders into a
+`W/N × H/N` buffer and upscales by the nearest integer factor `N` to fill the
+window — crisp pixel-doubling, no letterbox bars, view extends slightly to
+cover non-multiple sizes. (The web build still renders at 640×480 and lets SDL
+scale it to the canvas.)
 
 ## Extract original assets
 

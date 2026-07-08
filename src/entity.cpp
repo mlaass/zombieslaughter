@@ -360,7 +360,7 @@ void CEntity::UpdateHero(int ticks)
 		}
 	}
 
-	GAME->m_offset.x=-(m_pos.x-SCREEN_W/2);
+	GAME->m_offset.x=-(m_pos.x-GAME_W/2);
 	
 }
 

@@ -115,6 +115,7 @@ void clear_to_color(BITMAP *b, int color);
 void putpixel(BITMAP *b, int x, int y, int color);
 int getpixel(BITMAP *b, int x, int y);
 void blit(BITMAP *src, BITMAP *dst, int sx, int sy, int dx, int dy, int w, int h);
+void stretch_blit(BITMAP *src, BITMAP *dst, int sx, int sy, int sw, int sh, int dx, int dy, int dw, int dh);
 void draw_sprite(BITMAP *dst, BITMAP *src, int x, int y);
 void draw_sprite_h_flip(BITMAP *dst, BITMAP *src, int x, int y);
 void draw_sprite_v_flip(BITMAP *dst, BITMAP *src, int x, int y);

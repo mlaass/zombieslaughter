@@ -78,6 +78,21 @@ void blit(BITMAP *src, BITMAP *dst, int sx, int sy, int dx, int dy, int w, int h
     if (dst == screen) present();
 }
 
+void stretch_blit(BITMAP *src, BITMAP *dst, int sx, int sy, int sw, int sh,
+                  int dx, int dy, int dw, int dh)
+{
+    if (sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) return;
+    for (int y = 0; y < dh; y++) {
+        int syy = sy + (int)((long)y * sh / dh);
+        for (int x = 0; x < dw; x++) {
+            int sxx = sx + (int)((long)x * sw / dw);
+            if (!in(src, sxx, syy) || !in(dst, dx + x, dy + y)) continue;
+            *px(dst, dx + x, dy + y) = *px(src, sxx, syy);
+        }
+    }
+    if (dst == screen) present();
+}
+
 void draw_sprite(BITMAP *dst, BITMAP *src, int x, int y)
 {
     for (int sy = 0; sy < src->h; sy++)
